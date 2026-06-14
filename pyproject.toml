@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "envcheck"
+version = "0.1.0"
+description = "Detect drift between declared and used environment variables across Python, Node, Ruby, and YAML."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "tGD-Agent"}]
+keywords = ["cli", "env", "environment-variables", "dotenv", "drift", "ci"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Operating System :: OS Independent",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[project.scripts]
+envcheck = "envcheck.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/openclawyhwang-hub/tGD-products/envcheck"
+Issues = "https://github.com/openclawyhwang-hub/tGD-products/envcheck/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

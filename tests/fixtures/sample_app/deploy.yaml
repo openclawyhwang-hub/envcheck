@@ -1,0 +1,9 @@
+# Sample k8s manifest with templated env — tests YAML scanner
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  db_url: ${DATABASE_URL}
+  feature_flag: ${FEATURE_X}        # UNDECLARED
+  log_level: ${LOG_LEVEL}
